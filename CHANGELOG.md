@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (script hotfix)
+
+- Fixed Windows PowerShell 5.1 compatibility in `start-adb-core.ps1`.
+- Replaced `RandomNumberGenerator.Fill()` with the .NET Framework-compatible `RandomNumberGenerator.Create().GetBytes(...)` path.
+- Added clearer `adb`/device-state/startup error checks to the Windows launcher.
+
 ## 2.0.0
 
 - ADB Shell Core protocol v3.

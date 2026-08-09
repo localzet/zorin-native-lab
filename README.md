@@ -49,6 +49,8 @@ ZORIN_SIGNING_CERT=/path/cert.pem \
 
 From a release bundle on Windows:
 
+Windows launcher scripts are compatible with Windows PowerShell 5.1 and PowerShell 7+.
+
 ```text
 adb-core/scripts/install-and-start.bat
 ```

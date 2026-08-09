@@ -4,6 +4,8 @@ Prerequisites: Android platform-tools (`adb`) and an authorized USB debugging co
 
 ## Windows
 
+Windows launcher scripts are compatible with Windows PowerShell 5.1 and PowerShell 7+.
+
 From the release bundle:
 
 ```text
