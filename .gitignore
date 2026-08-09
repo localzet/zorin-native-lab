@@ -1,0 +1,34 @@
+# Build outputs
+**/build/
+**/out/
+*.apk
+*.apks
+*.aab
+*.zip
+*.tar
+*.gz
+*.so
+
+# Signing material / local state
+.local/
+*.jks
+*.keystore
+*signing-key*.pem
+*debug-signing-key*.pem
+local.properties
+
+# AOSP prebuilt copied from a local release
+/aosp/devicecore/prebuilt/*.apk
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
+*.swp
+*~

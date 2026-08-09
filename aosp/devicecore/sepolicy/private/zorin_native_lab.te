@@ -1,0 +1,6 @@
+type zorin_native_lab, domain;
+app_domain(zorin_native_lab)
+net_domain(zorin_native_lab)
+
+allow zorin_native_lab zorin_devicecore_service:service_manager find;
+binder_call(zorin_native_lab, zorin_devicecore)

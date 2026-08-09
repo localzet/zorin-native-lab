@@ -1,0 +1,27 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang lld zip python3 openjdk-17-jdk openssl
+      - name: Build
+        run: ./scripts/build-all.sh
+      - name: Verify NO DEX
+        run: '! unzip -l app-native/build/zorin-native-lab-v2.0.apk | grep -q classes.dex'
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zorin-native-lab-v2.0-local-debug
+          path: app-native/build/zorin-native-lab-v2.0.apk
+      - name: Upload bridge binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: zorin-adb-shell-core-v3
+          path: bridge/build/zorin-adb-core-*

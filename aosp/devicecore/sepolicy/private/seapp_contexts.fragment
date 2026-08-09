@@ -1,0 +1,3 @@
+# On a custom image, pin the package to a dedicated domain instead of granting
+# Device Core access to every untrusted_app process.
+user=_app name=dev.zorin.nativelab domain=zorin_native_lab type=app_data_file levelFrom=user

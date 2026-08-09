@@ -1,0 +1,21 @@
+type zorin_devicecore, domain;
+typeattribute zorin_devicecore coredomain;
+type zorin_devicecore_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(zorin_devicecore)
+
+binder_service(zorin_devicecore)
+binder_use(zorin_devicecore)
+
+allow zorin_devicecore zorin_devicecore_service:service_manager { add find };
+
+# Add only the concrete read permissions required by AVC denials on your target.
+# The service deliberately has no arbitrary command execution API.
+
+# Bounded read-only diagnostics exposed by IDeviceCore. Keep these narrow; add
+# new access only from concrete AVC denials rather than granting broad /proc or /sys.
+allow zorin_devicecore proc_version:file r_file_perms;
+allow zorin_devicecore proc_net:dir search;
+allow zorin_devicecore proc_net:file r_file_perms;
+allow zorin_devicecore selinuxfs:dir search;
+allow zorin_devicecore selinuxfs:file r_file_perms;

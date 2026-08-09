@@ -1,0 +1,5 @@
+# Add to your product makefile for a custom AOSP/Cuttlefish build.
+PRODUCT_PACKAGES += \
+    zorin-devicecore \
+    zorinctl \
+    ZorinNativeLab

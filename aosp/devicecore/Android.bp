@@ -1,0 +1,62 @@
+aidl_interface {
+    name: "dev.zorin.core",
+    srcs: ["aidl/dev/zorin/core/*.aidl"],
+    unstable: true,
+    backend: {
+        java: {
+            enabled: true,
+            platform_apis: true,
+        },
+        ndk: {
+            enabled: true,
+        },
+        rust: {
+            enabled: true,
+        },
+    },
+}
+
+rust_library {
+    name: "libzorin_devicecore_service",
+    crate_name: "zorin_devicecore_service",
+    srcs: ["daemon/devicecore_service.rs"],
+    rustlibs: [
+        "libbinder_rs",
+        "liblog_rust",
+        "dev.zorin.core-rust",
+    ],
+}
+
+rust_binary {
+    name: "zorin-devicecore",
+    crate_name: "zorin_devicecore",
+    srcs: ["daemon/service_main.rs"],
+    rustlibs: [
+        "libzorin_devicecore_service",
+        "libbinder_rs",
+        "liblog_rust",
+        "dev.zorin.core-rust",
+    ],
+    init_rc: ["daemon/zorin-devicecore.rc"],
+}
+
+rust_binary {
+    name: "zorinctl",
+    crate_name: "zorinctl",
+    srcs: ["daemon/zorinctl.rs"],
+    rustlibs: [
+        "libbinder_rs",
+        "dev.zorin.core-rust",
+    ],
+}
+
+// Optional convenience module for a custom AOSP image. The APK is prebuilt,
+// remains NO-DEX, and is assigned a dedicated SELinux app domain by seapp_contexts.
+android_app_import {
+    name: "ZorinNativeLab",
+    apk: "prebuilt/Zorin-Native-Lab-v2.0.apk",
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

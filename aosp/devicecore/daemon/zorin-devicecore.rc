@@ -1,0 +1,4 @@
+service zorin-devicecore /system/bin/zorin-devicecore
+    class core
+    user system
+    group system

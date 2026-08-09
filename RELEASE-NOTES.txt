@@ -1,0 +1,18 @@
+Zorin Native Lab v2.0
+=====================
+
+Major diagnostic upgrade after validating the APP -> ADB SHELL privilege split on Android 15.
+
+- ADB Shell Core protocol v3.
+- Same 36-name Binder service map on APP and SHELL sides.
+- Exact machine-readable Binder visibility differential in COPY ALL.
+- Validated kernel probes with meaningful arguments in disposable child processes:
+  io_uring_setup, BPF_MAP_CREATE, perf_event_open, userfaultfd, pidfd_open,
+  memfd_create, membarrier query, Landlock ABI query, setns(self netns).
+- New bounded PROCFS visibility matrix, including PID 1 namespace metadata.
+- COPY ALL includes PROCFS and VALIDATED PROBES sections.
+- GitHub-ready repository files and CI.
+- Private debug signing key removed from source distribution; local keys are generated into .local/.
+- APK remains NativeActivity / NO DEX / four ABIs.
+
+The ADB bridge remains fixed-command, read-only and bearer-token authenticated.
